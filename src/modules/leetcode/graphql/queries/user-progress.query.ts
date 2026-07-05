@@ -21,3 +21,28 @@ query userProfileUserQuestionProgressV2($userSlug: String!) {
   }
 }
 `;
+export const USER_PROGRESS_QUERY = `
+query userProgressQuestionList(
+  $filters: UserProgressQuestionListInput
+) {
+  userProgressQuestionList(filters: $filters) {
+    totalNum
+    questions {
+      translatedTitle
+      frontendId
+      title
+      titleSlug
+      difficulty
+      lastSubmittedAt
+      numSubmitted
+      questionStatus
+      lastResult
+      topicTags {
+        name
+        nameTranslated
+        slug
+      }
+    }
+  }
+}
+`;

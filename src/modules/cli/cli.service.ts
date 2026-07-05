@@ -34,6 +34,23 @@ export class CliService {
 
         console.dir(stats.userProfileUserQuestionProgressV2, { depth: null });
       });
+    program
+      .command('list')
+      .description('List solved problems')
+      .option('-a, --all', 'Fetch all problems across all pages')
+      .action(async (options: { all?: boolean }) => {
+        const problems = options.all
+          ? await this.problemService.listAll()
+          : await this.problemService.list();
+
+        console.log(`Found ${problems.length} problems\n`);
+
+        for (const p of problems) {
+          console.log(
+            `${p.frontendId.padStart(4)}  ${p.difficulty.padEnd(6)}  ${p.title}`,
+          );
+        }
+      });
     await program.parseAsync(process.argv);
   }
 }
