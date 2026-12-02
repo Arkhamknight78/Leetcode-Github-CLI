@@ -165,7 +165,4 @@ npm run start:dev
 
 # type-check / lint
 npm run lint
-
-# run tests
-npm run test
 ```

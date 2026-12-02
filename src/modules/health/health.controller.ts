@@ -6,10 +6,10 @@ import { Connection, ConnectionStates } from 'mongoose';
 import { StatsRepository } from '../stats/stats.repository';
 
 class HealthDto {
-  @ApiProperty({ enum: ['ok', 'degraded'] }) status!: 'ok' | 'degraded';
-  @ApiProperty({ enum: ['up', 'down'] }) database!: 'up' | 'down';
+  @ApiProperty({ enum: ['ok', 'degraded'] }) status: 'ok' | 'degraded';
+  @ApiProperty({ enum: ['up', 'down'] }) database: 'up' | 'down';
   @ApiProperty({ example: 1, description: 'Stats documents stored (should be 1)' })
-  documents!: number | null;
+  documents: number | null;
 }
 
 @ApiTags('health')

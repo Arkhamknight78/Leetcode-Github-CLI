@@ -16,7 +16,10 @@ async function bootstrap() {
   app.enableShutdownHooks();
 
   const origins = config.get<string[]>('cors.allowedOrigins') ?? [];
-  app.enableCors({ origin: origins.length ? origins : false, methods: ['GET'] });
+  app.enableCors({
+    origin: origins.length ? origins : false,
+    methods: ['GET'],
+  });
 
   const docs = new DocumentBuilder()
     .setTitle('leetcode-sync API')

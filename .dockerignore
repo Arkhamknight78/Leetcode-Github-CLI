@@ -6,4 +6,3 @@ coverage
 .env*
 .kilo
 *.md
-test

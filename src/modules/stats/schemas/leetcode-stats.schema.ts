@@ -24,35 +24,35 @@ const DifficultyCountsSchema = new MongooseSchema(
 @Schema({ collection: 'leetcode_stats', versionKey: false, minimize: false })
 export class LeetCodeStats {
   @Prop({ type: String, required: true })
-  _id!: string;
+  _id: string;
 
   @Prop({ type: DifficultyCountsSchema, required: true })
-  solved!: { all: number; easy: number; medium: number; hard: number };
+  solved: { all: number; easy: number; medium: number; hard: number };
 
   @Prop({ type: DifficultyCountsSchema, required: true })
-  total!: { all: number; easy: number; medium: number; hard: number };
+  total: { all: number; easy: number; medium: number; hard: number };
 
   @Prop({ required: true })
-  ranking!: number;
+  ranking: number;
 
   @Prop({ required: true })
-  streak!: number;
+  streak: number;
 
   @Prop({ required: true })
-  activeDays!: number;
+  activeDays: number;
 
   /** unix-seconds (as string) -> submissions that day */
   @Prop({ type: MongooseSchema.Types.Mixed, required: true })
-  calendar!: Record<string, number>;
+  calendar: Record<string, number>;
 
   @Prop({ type: [NamedCountSchema], required: true })
-  languages!: { name: string; solved: number }[];
+  languages: { name: string; solved: number }[];
 
   @Prop({ type: [NamedCountSchema], required: true })
-  topTags!: { name: string; solved: number }[];
+  topTags: { name: string; solved: number }[];
 
   @Prop({ required: true })
-  fetchedAt!: Date;
+  fetchedAt: Date;
 }
 
 export type LeetCodeStatsDocument = HydratedDocument<LeetCodeStats>;
