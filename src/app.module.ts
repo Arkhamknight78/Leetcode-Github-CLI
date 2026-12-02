@@ -1,14 +1,29 @@
-import configuration from 'src/common/config/configuration';
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { CliModule } from './modules/cli/cli.module';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
+
+import configuration from './common/config/configuration';
+import { validateApiEnv } from './common/config/validate-api-env';
+import { StatsModule } from './modules/stats/stats.module';
+import { HealthModule } from './modules/health/health.module';
+
+/** Root module for the HTTP API (src/main.ts). */
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       load: [configuration],
+      validate: validateApiEnv,
     }),
-    CliModule,
+    MongooseModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        uri: config.getOrThrow<string>('mongodb.uri'),
+        serverSelectionTimeoutMS: 5_000,
+      }),
+    }),
+    StatsModule,
+    HealthModule,
   ],
 })
 export class AppModule {}
