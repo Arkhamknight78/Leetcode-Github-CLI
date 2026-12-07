@@ -7,7 +7,13 @@ import { ProblemModule } from './problem/problem.module';
 import { ProfileModule } from './profile/profile.module';
 
 @Module({
-  imports: [GraphqlModule, UserModule, ProblemModule, ProfileModule, SubmissionModule],
+  imports: [
+    GraphqlModule,
+    UserModule,
+    ProblemModule,
+    ProfileModule,
+    SubmissionModule,
+  ],
   exports: [UserModule, ProblemModule, ProfileModule],
 })
 export class LeetcodeModule {}
