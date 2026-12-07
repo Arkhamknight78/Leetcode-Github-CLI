@@ -8,7 +8,10 @@ import { StatsRepository } from '../stats/stats.repository';
 class HealthDto {
   @ApiProperty({ enum: ['ok', 'degraded'] }) status: 'ok' | 'degraded';
   @ApiProperty({ enum: ['up', 'down'] }) database: 'up' | 'down';
-  @ApiProperty({ example: 1, description: 'Stats documents stored (should be 1)' })
+  @ApiProperty({
+    example: 1,
+    description: 'Stats documents stored (should be 1)',
+  })
   documents: number | null;
 }
 
@@ -24,7 +27,13 @@ export class HealthController {
   @ApiOkResponse({ type: HealthDto })
   async check(): Promise<HealthDto> {
     const up = this.connection.readyState === ConnectionStates.connected;
-    const documents = up ? await this.repository.count().catch(() => null) : null;
-    return { status: up ? 'ok' : 'degraded', database: up ? 'up' : 'down', documents };
+    const documents = up
+      ? await this.repository.count().catch(() => null)
+      : null;
+    return {
+      status: up ? 'ok' : 'degraded',
+      database: up ? 'up' : 'down',
+      documents,
+    };
   }
 }

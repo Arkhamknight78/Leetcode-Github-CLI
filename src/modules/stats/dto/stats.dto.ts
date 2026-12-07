@@ -21,10 +21,14 @@ export class NamedCountDto implements NamedCount {
 export class StatsDto implements PublicProfileDto {
   @ApiProperty({ example: 'VinayakS78' }) username: string;
   @ApiProperty({ type: DifficultyCountsDto }) solved: DifficultyCountsDto;
-  @ApiProperty({ type: DifficultyCountsDto, description: 'Problems available on LeetCode' })
+  @ApiProperty({
+    type: DifficultyCountsDto,
+    description: 'Problems available on LeetCode',
+  })
   total: DifficultyCountsDto;
   @ApiProperty({ example: 41312 }) ranking: number;
-  @ApiProperty({ example: 90, description: 'Current daily streak' }) streak: number;
+  @ApiProperty({ example: 90, description: 'Current daily streak' })
+  streak: number;
   @ApiProperty({ example: 206 }) activeDays: number;
   @ApiProperty({
     type: 'object',
@@ -33,9 +37,15 @@ export class StatsDto implements PublicProfileDto {
   })
   calendar: Record<string, number>;
   @ApiProperty({ type: [NamedCountDto] }) languages: NamedCountDto[];
-  @ApiProperty({ type: [NamedCountDto], description: 'Top 8 topics by problems solved' })
+  @ApiProperty({
+    type: [NamedCountDto],
+    description: 'Top 8 topics by problems solved',
+  })
   topTags: NamedCountDto[];
-  @ApiProperty({ format: 'date-time', description: 'When this data was fetched from LeetCode' })
+  @ApiProperty({
+    format: 'date-time',
+    description: 'When this data was fetched from LeetCode',
+  })
   fetchedAt: string;
 }
 

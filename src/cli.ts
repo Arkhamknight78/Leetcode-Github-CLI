@@ -9,7 +9,9 @@ import { CliService } from './modules/cli/cli.service';
 /** CLI entry point. The HTTP API lives in src/main.ts. */
 async function bootstrap() {
   // logger: false keeps Nest's startup logs out of command output.
-  const app = await NestFactory.createApplicationContext(CliAppModule, { logger: false });
+  const app = await NestFactory.createApplicationContext(CliAppModule, {
+    logger: false,
+  });
 
   try {
     await app.get(CliService).run();

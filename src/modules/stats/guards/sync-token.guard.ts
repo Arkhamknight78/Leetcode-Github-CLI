@@ -20,7 +20,8 @@ export class SyncTokenGuard implements CanActivate {
 
   canActivate(context: ExecutionContext): boolean {
     const expected = this.config.get<string>('sync.token');
-    if (!expected) throw new ForbiddenException('Sync is disabled on this server');
+    if (!expected)
+      throw new ForbiddenException('Sync is disabled on this server');
 
     const request = context.switchToHttp().getRequest<Request>();
     const provided = request.header(SYNC_TOKEN_HEADER);

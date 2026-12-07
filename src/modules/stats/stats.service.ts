@@ -28,7 +28,9 @@ export class StatsService {
   async getStats(): Promise<StatsDto> {
     const stats = await this.repository.findByUsername(this.username);
     if (!stats) {
-      throw new NotFoundException('Stats have not been synced yet. Call POST /api/v1/sync.');
+      throw new NotFoundException(
+        'Stats have not been synced yet. Call POST /api/v1/sync.',
+      );
     }
     return stats;
   }
@@ -47,7 +49,9 @@ export class StatsService {
     } catch (err) {
       const reason = err instanceof Error ? err.message : String(err);
       this.logger.error(`LeetCode fetch failed for ${username}: ${reason}`);
-      throw new BadGatewayException(`Could not fetch stats from LeetCode: ${reason}`);
+      throw new BadGatewayException(
+        `Could not fetch stats from LeetCode: ${reason}`,
+      );
     }
 
     await this.repository.replaceLatest(stats);

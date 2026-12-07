@@ -6,6 +6,7 @@ import configuration from './common/config/configuration';
 import { validateApiEnv } from './common/config/validate-api-env';
 import { StatsModule } from './modules/stats/stats.module';
 import { HealthModule } from './modules/health/health.module';
+import { RootController } from './root.controller';
 
 /** Root module for the HTTP API (src/main.ts). */
 @Module({
@@ -25,5 +26,6 @@ import { HealthModule } from './modules/health/health.module';
     StatsModule,
     HealthModule,
   ],
+  controllers: [RootController],
 })
 export class AppModule {}

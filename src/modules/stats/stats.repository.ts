@@ -33,7 +33,9 @@ export class StatsRepository {
 
     await this.model.bulkWrite(
       [
-        { replaceOne: { filter: { _id: username }, replacement, upsert: true } },
+        {
+          replaceOne: { filter: { _id: username }, replacement, upsert: true },
+        },
         { deleteMany: { filter: { _id: { $ne: username } } } },
       ],
       { ordered: true },
