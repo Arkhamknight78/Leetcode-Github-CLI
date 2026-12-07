@@ -5,14 +5,14 @@ import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 import { AppModule } from './app.module';
-import { SYNC_TOKEN_HEADER } from './modules/stats/guards/sync-token.guard';
 
 /** HTTP API entry point. The CLI lives in src/cli.ts. */
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const config = app.get(ConfigService);
 
-  app.setGlobalPrefix('api/v1');
+  // `/` stays outside the prefix so it can redirect to the docs.
+  app.setGlobalPrefix('api/v1', { exclude: ['/'] });
   app.enableShutdownHooks();
 
   const origins = config.get<string[]>('cors.allowedOrigins') ?? [];
@@ -27,7 +27,6 @@ async function bootstrap() {
       'Serves synced LeetCode profile stats. Data is fetched from LeetCode only on POST /sync, never on reads.',
     )
     .setVersion('1.0')
-    .addApiKey({ type: 'apiKey', in: 'header', name: SYNC_TOKEN_HEADER }, SYNC_TOKEN_HEADER)
     .build();
   SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, docs));
 
