@@ -38,6 +38,18 @@ LeetCode stats as **a REST API and a CLI**, built on one NestJS codebase.
 
 Run the API locally with `npm run start:dev` and the variables from `.env.example`.
 
+## CI/CD
+
+**CI** — [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull request and every push to `main`:
+
+| Step            | Why                                                                                                           |
+| --------------- | ------------------------------------------------------------------------------------------------------------- |
+| `npm ci`        | Installs exactly what `package-lock.json` pins; fails if it and `package.json` disagree                       |
+| `npm run build` | Compiles the TypeScript, so type errors fail the check                                                        |
+| `docker build`  | Builds the same image Render deploys, so a broken Dockerfile shows up in the PR instead of as a failed deploy |
+
+**CD** — Render deploys from `main` (`autoDeploy: true` in `render.yaml`): every merge builds the Docker image and replaces the running service. Render does not wait for the CI check, so merge only green pull requests.
+
 ## Setup
 
 ### 1. Install dependencies
@@ -165,4 +177,7 @@ npm run start:dev
 
 # type-check / lint
 npm run lint
+
+# formatting (CI does not check this yet)
+npx prettier --check .
 ```
