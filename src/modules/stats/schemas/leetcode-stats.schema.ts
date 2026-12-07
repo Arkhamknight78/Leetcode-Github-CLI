@@ -2,7 +2,10 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, Schema as MongooseSchema } from 'mongoose';
 
 const NamedCountSchema = new MongooseSchema(
-  { name: { type: String, required: true }, solved: { type: Number, required: true } },
+  {
+    name: { type: String, required: true },
+    solved: { type: Number, required: true },
+  },
   { _id: false },
 );
 

@@ -9,7 +9,9 @@ export function validateApiEnv(
     (key) => !String(env[key] ?? '').trim(),
   );
   if (missing.length) {
-    throw new Error(`Missing required environment variables: ${missing.join(', ')}`);
+    throw new Error(
+      `Missing required environment variables: ${missing.join(', ')}`,
+    );
   }
   if (String(env.SYNC_TOKEN).trim().length < 24) {
     throw new Error('SYNC_TOKEN must be at least 24 characters long');

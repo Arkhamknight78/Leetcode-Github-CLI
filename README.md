@@ -13,27 +13,27 @@ LeetCode stats as **a REST API and a CLI**, built on one NestJS codebase.
 
 ## Architecture
 
-| Layer | Files | Notes |
-| --- | --- | --- |
-| Entry points | `src/main.ts`, `src/cli.ts` | Separate root modules: `AppModule` (HTTP + Mongo) and `CliAppModule` (no server, no DB). |
-| Controllers | `modules/stats/stats.controller.ts`, `modules/health/health.controller.ts` | Thin HTTP layer, documented with Swagger at `/docs`. |
-| Services | `modules/stats/stats.service.ts`, `modules/leetcode/*` | Business logic shared by the API and the CLI. |
-| Repository | `modules/stats/stats.repository.ts` | MongoDB access. Each sync **overwrites** the single stats document (`_id` = username, upsert) and deletes any other, so the collection never holds stale entries. |
-| Guard | `modules/stats/guards/sync-token.guard.ts` | `POST /sync` needs the `x-sync-token` header (constant-time compare). |
+| Layer        | Files                                                                      | Notes                                                                                                                                                             |
+| ------------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entry points | `src/main.ts`, `src/cli.ts`                                                | Separate root modules: `AppModule` (HTTP + Mongo) and `CliAppModule` (no server, no DB).                                                                          |
+| Controllers  | `modules/stats/stats.controller.ts`, `modules/health/health.controller.ts` | Thin HTTP layer, documented with Swagger at `/docs`.                                                                                                              |
+| Services     | `modules/stats/stats.service.ts`, `modules/leetcode/*`                     | Business logic shared by the API and the CLI.                                                                                                                     |
+| Repository   | `modules/stats/stats.repository.ts`                                        | MongoDB access. Each sync **overwrites** the single stats document (`_id` = username, upsert) and deletes any other, so the collection never holds stale entries. |
+| Guard        | `modules/stats/guards/sync-token.guard.ts`                                 | `POST /sync` needs the `x-sync-token` header (constant-time compare).                                                                                             |
 
 ### API
 
-| Method | Path | Description |
-| --- | --- | --- |
-| `GET` | `/api/v1/stats` | Last synced stats (`404` until the first sync). Cached for 1h. |
-| `POST` | `/api/v1/sync` | Fetch from LeetCode and overwrite the stored stats. Requires `x-sync-token`. A LeetCode failure returns `502` and leaves stored data untouched. |
-| `GET` | `/api/v1/health` | Database status and stored document count. |
-| `GET` | `/docs` | Swagger UI. |
+| Method | Path             | Description                                                                                                                                     |
+| ------ | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`  | `/api/v1/stats`  | Last synced stats (`404` until the first sync). Cached for 1h.                                                                                  |
+| `POST` | `/api/v1/sync`   | Fetch from LeetCode and overwrite the stored stats. Requires `x-sync-token`. A LeetCode failure returns `502` and leaves stored data untouched. |
+| `GET`  | `/api/v1/health` | Database status and stored document count.                                                                                                      |
+| `GET`  | `/docs`          | Swagger UI.                                                                                                                                     |
 
 ## Deploy (Render + MongoDB Atlas)
 
 1. Create a free **MongoDB Atlas** M0 cluster, add a database user, allow access from anywhere (`0.0.0.0/0`), and copy the connection string.
-2. In **Render**, choose *New → Blueprint* and select this repo. `render.yaml` creates the service; paste the Atlas string into `MONGODB_URI`. `SYNC_TOKEN` is generated for you.
+2. In **Render**, choose _New → Blueprint_ and select this repo. `render.yaml` creates the service; paste the Atlas string into `MONGODB_URI`. `SYNC_TOKEN` is generated for you.
 3. Once it is live, run the first sync (below). Free instances sleep when idle, so the first request after a while can take ~1 minute.
 
 Run the API locally with `npm run start:dev` and the variables from `.env.example`.
